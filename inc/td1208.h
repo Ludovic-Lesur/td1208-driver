@@ -21,6 +21,8 @@
 
 /*** TD1208 macros ***/
 
+#define TD1208_BOOT_DELAY_MS                        1000
+
 #define TD1208_SIGFOX_EP_ID_SIZE_BYTES              4
 #define TD1208_SIGFOX_UL_PAYLOAD_SIZE_BYTES_MAX     12
 
