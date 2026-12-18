@@ -31,8 +31,7 @@ if(${BUILD_MODE} STREQUAL STATIC)
     
     # Compilation flags.
     add_compilation_flag(TD1208_DRIVER_DISABLE "Disable the TD1208 driver." OFF)
-    add_compilation_flag(TD1208_DRIVER_UART_ERROR_BASE_LAST "Last error base of the low level UART driver." 0)
-    add_compilation_flag(TD1208_DRIVER_DELAY_ERROR_BASE_LAST "Last error base of the low level delay driver." 0)
+    add_compilation_flag(TD1208_DRIVER_TERMINAL_INSTANCE "Instance of the terminal used to transmit AT commands." 0)
     
     # Remove OFF flags from list and keep flags set to value 0.
     foreach(FLAG ${COMPILATION_FLAGS_LIST})
@@ -49,6 +48,10 @@ if(${BUILD_MODE} STREQUAL STATIC)
         target_compile_definitions(${PROJECT_NAME}
             PRIVATE
                 EMBEDDED_UTILS_DISABLE_FLAGS_FILE
+                EMBEDDED_UTILS_DELAY_ERROR_BASE_LAST=${EMBEDDED_UTILS_DELAY_ERROR_BASE_LAST}
+                EMBEDDED_UTILS_HW_INTERFACE_ERROR_BASE_LAST=${EMBEDDED_UTILS_HW_INTERFACE_ERROR_BASE_LAST}
+                EMBEDDED_UTILS_AT_MASTER_INSTANCES_NUMBER=${EMBEDDED_UTILS_AT_MASTER_INSTANCES_NUMBER}
+                EMBEDDED_UTILS_TERMINAL_INSTANCES_NUMBER=${EMBEDDED_UTILS_TERMINAL_INSTANCES_NUMBER}
         )
     endif()
     
@@ -70,7 +73,6 @@ endif()
 # Source files list.
 target_sources(${PROJECT_NAME}
     PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/td1208_hw.c
         ${CMAKE_CURRENT_SOURCE_DIR}/src/td1208.c
 )
 

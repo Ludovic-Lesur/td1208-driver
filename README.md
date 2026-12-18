@@ -28,8 +28,7 @@ Here is the versions compatibility table:
 |:---:|:---:|:---:|
 | `TD1208_DRIVER_DISABLE_FLAGS_FILE` | `defined` / `undefined` | Disable the `td1208_driver_flags.h` header file inclusion when compilation flags are given in the project settings or by command line. |
 | `TD1208_DRIVER_DISABLE` | `defined` / `undefined` | Disable the TD1208 driver. |
-| `TD1208_DRIVER_UART_ERROR_BASE_LAST` | `<value>` | Last error base of the low level UART driver. |
-| `TD1208_DRIVER_DELAY_ERROR_BASE_LAST` | `<value>` | Last error base of the low level delay driver. |
+| `TD1208_DRIVER_TERMINAL_INSTANCE` | `<value>` | Instance of the terminal used to transmit AT commands. |
 
 # Build
 
@@ -42,8 +41,11 @@ cmake -DCMAKE_TOOLCHAIN_FILE="<toolchain_file_path>" \
       -DTOOLCHAIN_PATH="<arm-none-eabi-gcc_path>" \
       -DTYPES_PATH="<types_file_path>" \
       -DEMBEDDED_UTILS_PATH="<embedded-utils_path>" \
-      -DTD1208_DRIVER_UART_ERROR_BASE_LAST=0 \
-      -DTD1208_DRIVER_DELAY_ERROR_BASE_LAST=0 \
+      -DEMBEDDED_UTILS_DELAY_ERROR_BASE_LAST=0 \
+      -DEMBEDDED_UTILS_HW_INTERFACE_ERROR_BASE_LAST=0 \
+      -DEMBEDDED_UTILS_AT_MASTER_INSTANCES_NUMBER=1 \
+      -DEMBEDDED_UTILS_TERMINAL_INSTANCES_NUMBER=1 \
+      -DTD1208_DRIVER_TERMINAL_INSTANCE=0 \
       -G "Unix Makefiles" ..
 make all
 ```
