@@ -32,6 +32,7 @@ if(${BUILD_MODE} STREQUAL STATIC)
     # Compilation flags.
     add_compilation_flag(TD1208_DRIVER_DISABLE "Disable the TD1208 driver." OFF)
     add_compilation_flag(TD1208_DRIVER_TERMINAL_INSTANCE "Instance of the terminal used to transmit AT commands." 0)
+    add_compilation_flag(TD1208_DRIVER_AT_MASTER_INSTANCE "Instance of the AT master used to transmit AT commands." 0)
     
     # Remove OFF flags from list and keep flags set to value 0.
     foreach(FLAG ${COMPILATION_FLAGS_LIST})
