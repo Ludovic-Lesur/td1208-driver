@@ -25,6 +25,9 @@
 #define TD1208_UART_BAUD_RATE       9600
 #define TD1208_BUFFER_SIZE_BYTES    64
 #define TD1208_REPLY_TIMEOUT_MS     10000
+#if (EMBEDDED_UTILS_AT_MASTER_INSTANCES_NUMBER > 1)
+#define AT_MASTER_INSTANCE          TD1208_DRIVER_AT_MASTER_INSTANCE
+#endif
 
 /*** TD1208 local functions ***/
 
@@ -48,7 +51,7 @@ static TD1208_status_t _TD1208_send_command(char_t* command, AT_MASTER_data_t* d
     at_master_command.syntax = (char_t*) command_buffer;
     at_master_command.timeout_ms = TD1208_REPLY_TIMEOUT_MS;
     // Send command through UART.
-    at_master_status = AT_MASTER_send_command(&at_master_command, data, 1, &at_master_reply_status);
+    at_master_status = AT_MASTER_SEND_COMMAND(&at_master_command, data, 1, &at_master_reply_status);
     AT_MASTER_exit_error(TD1208_ERROR_BASE_AT_MASTER);
     // Check status.
     if (at_master_reply_status.error_received != 0) {
@@ -95,7 +98,7 @@ TD1208_status_t TD1208_init(void) {
     at_master_config.terminal_baud_rate = TD1208_UART_BAUD_RATE;
 #endif
     // Init AT interface.
-    at_master_status = AT_MASTER_init(&at_master_config);
+    at_master_status = AT_MASTER_INIT(&at_master_config);
     AT_MASTER_exit_error(TD1208_ERROR_BASE_AT_MASTER);
 errors:
     return status;
@@ -107,7 +110,7 @@ TD1208_status_t TD1208_de_init(void) {
     TD1208_status_t status = TD1208_SUCCESS;
     AT_MASTER_status_t at_master_status = AT_MASTER_SUCCESS;
     // Release AT interface.
-    at_master_status = AT_MASTER_de_init();
+    at_master_status = AT_MASTER_DE_INIT();
     AT_MASTER_exit_error(TD1208_ERROR_BASE_AT_MASTER);
 errors:
     return status;
